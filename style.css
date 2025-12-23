@@ -1,0 +1,57 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background: #09333f;
+  font-family: Arial, sans-serif;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 40px;
+  padding: 10px 30px;
+  display: flex;
+  gap: 30px;
+  z-index: 10;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* HERO TEXT */
+.hero-text {
+  position: fixed;
+  bottom: 18%;
+  width: 100%;
+  text-align: center;
+  color: rgb(216, 72, 72);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hero-text h1 {
+  font-size: 110px;
+  letter-spacing: 6px;
+  text-shadow: 0 20px 40px rgba(182, 112, 112, 0.6);
+}
+
+.hero-text p {
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.85;
+}
