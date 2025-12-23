@@ -1,5 +1,4 @@
 import { useFrame } from "@react-three/fiber";
-import { useScroll } from "@react-three/drei";
 import { useRef } from "react";
 
 const colors = [
@@ -12,45 +11,50 @@ const colors = [
   "#9ad6d3"
 ];
 
-export default function Bands() {
+export default function GrowingStrips() {
   const refs = useRef([]);
-  const scroll = useScroll();
+
+  const maxHeight = 8;
+  const growSpeed = 4;
+  const startY = 6;
+  const stopY = -2;
+
+  // ✅ CENTERING LOGIC (must be outside JSX)
+  const spacing = 1.2;
+  const centerOffset = (colors.length - 1) * spacing * 0.5;
 
   useFrame((state, delta) => {
-    refs.current.forEach((mesh, i) => {
-      if (!mesh) return;
+  refs.current.forEach((mesh) => {
+    if (!mesh) return;
 
-      /* Downward ambient flow */
-      mesh.position.y -= delta * (0.5 + i * 0.04);
+    let h = mesh.scale.y;
 
-      /* Loop back to top */
-      if (mesh.position.y < -7) {
-        mesh.position.y = 7;
-      }
+    if (h < maxHeight) {
+      h += delta * growSpeed;
+      mesh.scale.y = Math.min(h, maxHeight);
+    }
 
-      /* Parallax depth */
-      mesh.position.z = -i * 0.6 + scroll.offset * 3;
-    });
-
-    /* Camera push creates "coming toward screen" effect */
-    state.camera.position.z = 10 - scroll.offset * 4;
+    // Position ALWAYS derived from height
+    mesh.position.y = startY - mesh.scale.y * 0.25;
+  });
   });
 
+
   return (
-    <group rotation={[-Math.PI / 3, 0, 0]}>
+    <group>
       {colors.map((color, i) => (
         <mesh
           key={i}
           ref={(el) => (refs.current[i] = el)}
-          position={[i * 1.2 - 4, 6, -i * 0.6]}
+          position={[
+            i * spacing - centerOffset,
+            startY,
+            0
+          ]}
+          scale={[1, 0.001, 1]}
         >
-          {/* Real 3D geometry */}
-          <boxGeometry args={[0.8, 14, 0.3]} />
-          <meshStandardMaterial
-            color={color}
-            roughness={0.75}
-            metalness={0.1}
-          />
+          <boxGeometry args={[0.8, 1, 0.3]} />
+          <meshStandardMaterial color={color} />
         </mesh>
       ))}
     </group>
